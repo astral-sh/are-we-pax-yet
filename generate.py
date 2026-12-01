@@ -413,8 +413,19 @@ def render_stats_page(releases, now, dates, history):
                 f"<td>{age:,}</td>",
             )
         )
+    first = next(iter(history))
+    change = len(releases) - history[first]
+    if len(history) == 1:
+        trend = f"First survey on {first}."
+    elif change == 0:
+        trend = f"No net change since {first}."
+    else:
+        direction = "Up" if change > 0 else "Down"
+        trend = f"{direction} {abs(change):,} since {first}."
+
     return Template((ROOT / "stats.html").read_text(encoding="utf-8")).substitute(
         non_pax_count=f"{len(releases):,}",
+        trend=trend,
         chart=render_history(history),
         rows="\n".join(rows),
         **dates,

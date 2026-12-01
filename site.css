@@ -157,6 +157,12 @@ a:hover {
     overflow-x: auto;
 }
 
+.stats-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
+}
+
 .history {
     display: block;
     width: calc(100% - 72px);
