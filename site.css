@@ -188,6 +188,33 @@ a:hover {
     fill: var(--link);
 }
 
+.history-day {
+    pointer-events: none;
+}
+
+.history-day rect {
+    pointer-events: all;
+    cursor: crosshair;
+}
+
+.history-day line {
+    stroke: var(--link);
+    stroke-dasharray: 4 4;
+}
+
+.history-day text {
+    font-weight: 600;
+}
+
+.history-day:hover > * {
+    visibility: visible;
+}
+
+.history-day:hover circle {
+    stroke: var(--link);
+    stroke-width: 4;
+}
+
 .results-table {
     width: 100%;
     min-width: 36rem;
